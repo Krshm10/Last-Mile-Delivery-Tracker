@@ -1,0 +1,564 @@
+:root {
+    --bg: #10141c;
+    --panel: #171d28;
+    --panel-raised: #1d2534;
+    --ink: #e8ecf3;
+    --muted: #8996ac;
+    --line: #262e3d;
+    --brand: #ff9f45;
+    --brand-soft: rgba(255, 159, 69, 0.14);
+    --teal: #35c79a;
+    --teal-soft: rgba(53, 199, 154, 0.14);
+    --red: #ff5c72;
+    --red-soft: rgba(255, 92, 114, 0.14);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: var(--font-body);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------
+   Layout shell
+   ------------------------------------------------------------ */
+
+.shell {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    min-height: 100vh;
+}
+
+.side {
+    background:
+        repeating-linear-gradient(-45deg,
+            rgba(255, 159, 69, 0.025) 0px,
+            rgba(255, 159, 69, 0.025) 1px,
+            transparent 1px,
+            transparent 14px),
+        #0c0f16;
+    color: #9aa4b8;
+    padding: 27px 16px;
+    border-right: 1px solid var(--line);
+}
+
+.brand {
+    font: 700 22px var(--font-display);
+    color: #fff;
+    margin: 0 10px 38px;
+    letter-spacing: 0.3px;
+}
+
+.brand span {
+    color: var(--brand);
+}
+
+.nav {
+    display: grid;
+    gap: 4px;
+}
+
+.nav button {
+    border: 0;
+    border-left: 2px solid transparent;
+    background: transparent;
+    text-align: left;
+    color: inherit;
+    padding: 11px 14px;
+    font: 600 13px var(--font-body);
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav button.active,
+.nav button:hover {
+    color: #fff;
+    background: rgba(255, 159, 69, 0.08);
+    border-left-color: var(--brand);
+}
+
+.profile {
+    margin-top: 30px;
+    padding: 14px 10px 0;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+}
+
+.content {
+    padding: 32px 42px;
+    max-width: 1450px;
+    width: 100%;
+    margin: auto;
+}
+
+/* ------------------------------------------------------------
+   Page header
+   ------------------------------------------------------------ */
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--line);
+}
+
+.top h1 {
+    font: 600 26px var(--font-display);
+    margin: 0;
+    letter-spacing: 0.2px;
+}
+
+.sub {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 6px;
+}
+
+/* ------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------ */
+
+.btn {
+    border: 0;
+    border-radius: 7px;
+    background: var(--brand);
+    color: #171004;
+    padding: 11px 18px;
+    font: 700 13.5px var(--font-body);
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.08);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn.ghost {
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.btn.warn {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+/* ------------------------------------------------------------
+   Cards + panels
+   ------------------------------------------------------------ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.card,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Folded-corner "manifest" notch — the page's signature detail */
+.card::after,
+.panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(135deg, transparent 50%, var(--bg) 50%);
+    border-bottom-left-radius: 3px;
+}
+
+.card {
+    padding: 18px;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric {
+    font: 600 30px var(--font-mono);
+    margin: 10px 0 3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.trend {
+    color: var(--teal);
+    font-size: 12px;
+    font-family: var(--font-mono);
+}
+
+.panel {
+    padding: 22px;
+}
+
+.panel h2 {
+    font: 600 16px var(--font-display);
+    margin: 0 0 18px;
+    letter-spacing: 0.2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 16px;
+}
+
+/* ------------------------------------------------------------
+   Tables (manifest ledger style)
+   ------------------------------------------------------------ */
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 0 8px 12px;
+}
+
+.table td {
+    padding: 13px 8px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-body);
+}
+
+.table tr.order {
+    cursor: pointer;
+    transition: background 0.12s ease;
+}
+
+.table tr.order:hover td {
+    background: var(--panel-raised);
+}
+
+/* ------------------------------------------------------------
+   Status tags — styled as ink stamps
+   ------------------------------------------------------------ */
+
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px dashed rgba(142, 155, 179, 0.5);
+    background: transparent;
+    color: #aeb8cc;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    transform: rotate(-1deg);
+}
+
+.tag.delivered {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-soft);
+}
+
+.tag.failed {
+    border-color: var(--red);
+    color: var(--red);
+    background: var(--red-soft);
+}
+
+.tag.transit {
+    border-color: var(--brand);
+    color: var(--brand);
+    background: var(--brand-soft);
+}
+
+/* ------------------------------------------------------------
+   Tracking timeline — dashed flight-path with signal-dot nodes
+   ------------------------------------------------------------ */
+
+.route {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 13px 0 13px 3px;
+    border-bottom: 1px dashed var(--line);
+    position: relative;
+}
+
+.route:hover {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 0 4px var(--brand-soft);
+    flex-shrink: 0;
+}
+
+.route b {
+    font-size: 13px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.2px;
+}
+
+.route small {
+    color: var(--muted);
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+/* ------------------------------------------------------------
+   Modal dialogs
+   ------------------------------------------------------------ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 8, 13, 0.72);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+    backdrop-filter: blur(2px);
+}
+
+.dialog {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brand);
+    border-radius: 12px;
+    padding: 26px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: auto;
+}
+
+.dialog h2 {
+    font: 600 20px var(--font-display);
+    margin: 0 0 20px;
+    letter-spacing: 0.2px;
+}
+
+/* ------------------------------------------------------------
+   Forms
+   ------------------------------------------------------------ */
+
+.form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.form .wide {
+    grid-column: 1 / -1;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: var(--font-mono);
+}
+
+.field input,
+.field select {
+    padding: 10px 11px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #0d1119;
+    font: 14px var(--font-body);
+    color: var(--ink);
+}
+
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--brand);
+}
+
+.quote {
+    grid-column: 1 / -1;
+    background: var(--brand-soft);
+    border: 1px dashed var(--brand);
+    padding: 14px;
+    border-radius: 8px;
+    display: none;
+    font-family: var(--font-mono);
+}
+
+.quote strong {
+    font: 600 20px var(--font-display);
+    color: var(--brand);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* ------------------------------------------------------------
+   Login / register — dispatch intake terminal
+   ------------------------------------------------------------ */
+
+.login {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 159, 69, 0.08), transparent 45%),
+        repeating-linear-gradient(0deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 32px),
+        repeating-linear-gradient(90deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px,
+            transparent 32px),
+        #0c0f16;
+    display: grid;
+    place-items: center;
+}
+
+.loginbox {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brand);
+    width: 410px;
+    border-radius: 14px;
+    padding: 36px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.loginbox h1 {
+    font: 700 28px var(--font-display);
+    color: #fff;
+    margin: 0;
+}
+
+.hint {
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    background: #0d1119;
+    border: 1px dashed var(--line);
+    color: var(--muted);
+    padding: 12px;
+    border-radius: 7px;
+    margin: 16px 0;
+    line-height: 1.6;
+}
+
+.hint b {
+    color: var(--ink);
+}
+
+.error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+}
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+
+@media (max-width: 850px) {
+    .shell {
+        grid-template-columns: 1fr;
+    }
+
+    .side {
+        padding: 14px;
+    }
+
+    .brand {
+        margin: 0 0 10px;
+    }
+
+    .nav {
+        display: flex;
+        overflow: auto;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .content {
+        padding: 22px;
+    }
+
+    .cards,
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .top {
+        align-items: flex-start;
+    }
+
+    .table {
+        display: block;
+        overflow: auto;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .cards,
+    .grid,
+    .form {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .top h1 {
+        font-size: 22px;
+    }
+}
