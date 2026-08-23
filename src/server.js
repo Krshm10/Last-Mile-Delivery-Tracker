@@ -97,9 +97,12 @@ async function quote(input) {
 
   if (!card) throw Error('No active rate card found');
 
-  // Base price covers up to base_weight; any excess is billed exactly
-  // (no rounding up to the next whole kg).
-  const freight = card.base_price + Math.max(0, billable - card.base_weight) * card.additional_price_per_kg;
+ 
+  // Round excess weight up to the nearest 0.5 kg slab.
+  const excessWeight = Math.max(0, billable - card.base_weight);
+  const roundedExcessWeight = Math.ceil(excessWeight * 2) / 2;
+
+  const freight = card.base_price + roundedExcessWeight * card.additional_price_per_kg;
 
   const cod = input.paymentType === 'COD'
     ? (await db.prepare('SELECT amount FROM cod_surcharges WHERE service_type = ? AND active = 1').get(input.orderType))?.amount || 0

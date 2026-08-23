@@ -104,10 +104,13 @@ function login() {
 
         <div class="hint">
           <b>Account types</b><br>
-          Customer: create your own account above.<br>
+          Customer: create your own account above.
           Agent: sign in with your admin-provided account.<br>
+
+          Customer demo : customer@swiftshift.demo /Demo@123<br>
           Admin demo: admin@swiftship.demo / Demo@123<br>
           Agent demo: agent1@swiftship.demo / Demo@123
+
         </div>
       </form>
     </div>
